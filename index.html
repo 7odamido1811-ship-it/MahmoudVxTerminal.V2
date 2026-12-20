@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020205" />
+  <title>MAHMOUDVX IDE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- طبقة الرسومات الهندسية وتوهج النيون -->
+  <div class="neon-ambient-bg" aria-hidden="true">
+    <span class="neon-glow glow-a"></span>
+    <span class="neon-glow glow-b"></span>
+  </div>
+  <canvas id="wireframeCanvas" class="wireframe-canvas" aria-hidden="true"></canvas>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- فقاعة إشعار التحديث الفخمة بأسلوب iOS Glass -->
+  <div id="updateBubble" class="ios-update-bubble" role="dialog" aria-live="polite">
+    <div class="ios-update-top">
+      <div class="ios-update-badge">✨ إصدار جديد متاح <span id="updVersionTag">v1.2.0</span></div>
+      <button id="btnDismissUpdate" class="ios-close-btn" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="updNotesList" class="ios-update-notes">
+      • ترقية محرك AI لبناء مواقع كاملة متعددة الملفات 🚀<br />
+      • شريط أزرار Termux الاحترافي ودعم ألوان ANSI ⚡<br />
+      • 12 ثيم ورسومات هندسية بتوهج نيون ✦
+    </div>
+    <div class="ios-update-actions">
+      <button id="btnDoUpdate" class="ios-btn-primary">⤓ تحديث الآن</button>
+      <button id="btnBubbleVerifyUpdate" class="ios-btn-secondary">⤓ فحص</button>
+      <button id="btnRefreshApp" class="ios-btn-secondary">↻ ريفرش</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- الخانة 1: التيرمينال الحقيقي بستايل Termux للموبايل -->
+    <section id="view-terminal" class="view active">
+      <div class="top-utility-bar">
+        <span class="mini-status">⚡ TERMUX MODE • /system/bin/sh</span>
+        <div class="utility-btns">
+          <button id="btnVerifyUpdateTop" class="pill-action-btn" title="التأكد من التحديثات">⤓ تحديثات</button>
+          <button id="btnTopRefresh" class="pill-action-btn icon-only-btn" title="ريفرش التطبيق" aria-label="ريفرش التطبيق">↻</button>
+        </div>
+      </div>
+
+      <div class="termux-container" id="termuxContainer">
+        <div class="term-banner">Welcome to MAHMOUDVX Terminal (Termux-style)!
+Engine: Native Android /system/bin/sh (via bridge)
+Commands: ls, cd, pwd, cat, mkdir, touch, rm, cp, mv, echo, df -h, uname -a, id, env, files, perms, help, clear</div>
+
+        <div id="termLog" class="term-log" aria-live="polite">
+          <div class="term-line"><span class="ansi-green">~ $</span> <span class="ansi-dim">session started — ready for real commands ⚡</span></div>
+        </div>
+
+        <div class="term-prompt-row">
+          <span class="prompt-label" id="termPromptLabel">~ $</span>
+          <input id="termInput" class="term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type command..." />
+        </div>
+      </div>
+
+      <!-- شريط أزرار Termux للموبايل -->
+      <div class="termux-extra-keys" id="termuxExtraKeys" aria-label="Termux Extra Keys">
+        <button type="button" class="tx-key" data-key="ESC">ESC</button>
+        <button type="button" class="tx-key" data-key="TAB">TAB</button>
+        <button type="button" class="tx-key tx-toggle" id="txCtrlBtn" data-key="CTRL">CTRL</button>
+        <button type="button" class="tx-key" data-key="UP">↑</button>
+        <button type="button" class="tx-key" data-key="DOWN">↓</button>
+        <button type="button" class="tx-key" data-key="CLEAR">CLR</button>
+
+        <button type="button" class="tx-key" data-insert="/">/</button>
+        <button type="button" class="tx-key" data-insert="-">-</button>
+        <button type="button" class="tx-key" data-insert="~">~</button>
+        <button type="button" class="tx-key" data-insert="|">|</button>
+        <button type="button" class="tx-key" data-insert=" && ">&amp;&amp;</button>
+        <button type="button" class="tx-key" data-key="PASTE">PASTE</button>
+      </div>
+
+      <div id="quickCmdChips" class="quick-chips">
+        <button type="button" class="chip-btn" data-cmd="ls -la">ls -la</button>
+        <button type="button" class="chip-btn" data-cmd="pwd">pwd</button>
+        <button type="button" class="chip-btn" data-cmd="files">files</button>
+        <button type="button" class="chip-btn" data-cmd="uname -a">uname -a</button>
+        <button type="button" class="chip-btn" data-cmd="df -h">df -h</button>
+        <button type="button" class="chip-btn" data-cmd="help">help</button>
+      </div>
+    </section>
+
+    <!-- الخانة 2: المساعد الذكي + بناء المواقع الاحترافي متعدد الملفات -->
+    <section id="view-ai" class="view">
+      <div class="ai-box">
+        <div class="ai-header-card">
+          <div>
+            <div class="ai-title">المساعد الذكي • بناء المواقع والشات 🤖✦</div>
+            <div class="ai-sub">يبني مواقع كاملة متعددة الملفات (HTML / CSS / JS / JSON) بأزرار تفاعلية شغالة 100% وحزمة ZIP 🚀</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="pill-action-btn" id="btnClearChat" title="مسح الشات">🧹 مسح</button>
+            <button class="pill-action-btn icon-only-btn" id="btnAiRefresh" title="ريفرش" aria-label="ريفرش">↻</button>
+          </div>
+        </div>
+
+        <div id="aiChatLog" class="ai-chat-log" aria-live="polite">
+          <div class="chat-msg ai-msg">
+            <div class="chat-sender">MAHMOUDVX AI ✨</div>
+            <div>اكتب سؤالك في الشات، أو اكتب فكرة موقع واضغط <b>⚡ توليد موقع ZIP</b> — المحرك الجديد بيكتب كود كامل بكل الأقسام والأزرار الشغالة وحفظها في ملف ZIP.</div>
+          </div>
+        </div>
+
+        <!-- قوالب جاهزة سريعة -->
+        <div class="templates-row">
+          <button type="button" class="chip-btn" data-tpl="landing">🚀 صفحة هبوط</button>
+          <button type="button" class="chip-btn" data-tpl="store">🛒 متجر بسلة</button>
+          <button type="button" class="chip-btn" data-tpl="portfolio">💼 بورتفوليو</button>
+          <button type="button" class="chip-btn" data-tpl="dashboard">📊 لوحة تحكم</button>
+        </div>
+
+        <textarea id="aiPrompt" rows="2" placeholder="اكتب فكرة الموقع بالتفصيل أو سؤالك في الشات..."></textarea>
+
+        <div class="row-2">
+          <input id="aiCredits" type="text" placeholder="الحقوق (اختياري)" />
+          <input id="aiAppName" type="text" placeholder="اسم المشروع (مثال: MahmoudVxSite)" />
+        </div>
+
+        <div class="row-2">
+          <button class="btn" id="btnSendChat">💬 إرسال للشات</button>
+          <button class="btn neon-btn" id="btnBuildSite">⚡ توليد موقع ZIP</button>
+        </div>
+
+        <!-- إضافة عنصر/شكل بدون برمجة -->
+        <div class="nocode-builder">
+          <div class="ai-sub" style="color:#f4f4f5; font-weight:700;">🎨 إضافة شكل أو عنصر بدون برمجة</div>
+          <div class="row-2">
+            <select id="ncType" class="nc-select">
+              <option value="card">🃏 بطاقة احترافية (Card)</option>
+              <option value="hero">🌟 بانر ترحيبي (Hero)</option>
+              <option value="button">🔘 زر تفاعلي (Button)</option>
+              <option value="badge">🏷️ شارة نيون (Badge)</option>
+            </select>
+            <input id="ncColor" type="color" value="#22d3ee" title="لون التوهج والعنصر" class="nc-color" />
+          </div>
+          <input id="ncTitle" type="text" placeholder="عنوان الشكل أو نص الزر..." />
+          <input id="ncText" type="text" placeholder="وصف مختصر..." />
+          <button class="btn dark" id="btnAddNoCodeBlock">➕ إضافة الشكل للواجهة</button>
+        </div>
+
+        <!-- نافذة المعاينة الشيك (زوم + مقاسات + ملء شاشة) -->
+        <div id="previewCard" class="preview-card">
+          <div class="preview-toolbar">
+            <div class="preview-dots">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+            </div>
+            <div class="preview-modes">
+              <button class="pv-btn active" data-pv-mode="100%" title="ديسكتوب">🖥️</button>
+              <button class="pv-btn" data-pv-mode="768px" title="تابلت">📱</button>
+              <button class="pv-btn" data-pv-mode="390px" title="موبايل">📲</button>
+            </div>
+            <div class="preview-zoom-controls">
+              <button class="pv-btn" id="btnZoomOut" title="تصغير">−</button>
+              <span id="zoomLabel" class="zoom-label">100%</span>
+              <button class="pv-btn" id="btnZoomIn" title="تكبير">+</button>
+              <button class="pv-btn" id="btnToggleFullscreen" title="ملء الشاشة">⤢</button>
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div id="previewScaler" class="preview-scaler">
+              <iframe id="sitePreview" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div id="codeOutput" class="code-out">// ستظهر هنا ملفات المشروع المولّد...</div>
+      </div>
+    </section>
+
+    <!-- الخانة 3: الإعدادات والـ API والثيمات والتحديثات والمطور -->
+    <section id="view-settings" class="view">
+      <div class="settings-list">
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">إعدادات محرك الذكاء الاصطناعي (API) 🤖🔑</span>
+            <button class="toggle-btn on" id="btnSaveApi">💾 حفظ API</button>
+          </div>
+          <div class="setting-desc">اختر المزود وأدخل مفتاح API الحقيقي لتشغيل الشات وتوليد المواقع الكاملة.</div>
+
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+            <select id="aiProvider" class="nc-select">
+              <option value="gemini">Google Gemini API</option>
+              <option value="openai_compat">OpenAI / OpenRouter / Compatible API</option>
+            </select>
+            <input id="aiModel" type="text" placeholder="اسم الموديل (مثال: gemini-3.5-flash-lite)" />
+            <input id="aiEndpoint" type="text" placeholder="رابط Endpoint (لـ OpenAI-compatible فقط)" />
+            <input id="aiApiKey" type="password" placeholder="أدخل مفتاح API هنا..." />
+          </div>
+
+          <div class="setting-desc" style="margin-top:10px; line-height:1.7;">
+            • <b>Gemini (مجاني وسريع):</b> هات مفتاحك من <a href="https://aistudio.google.com" target="_blank" style="color:#67e8f9;">aistudio.google.com</a> واستخدم الموديل <code>gemini-3.5-flash-lite</code>.<br />
+            • <b>OpenRouter:</b> هات مفتاحك من <a href="https://openrouter.ai/keys" target="_blank" style="color:#67e8f9;">openrouter.ai/keys</a> مع الرابط <code>https://openrouter.ai/api/v1/chat/completions</code>.<br />
+            • <b>OpenAI:</b> يتطلب رصيد Billing مفعّل من <a href="https://platform.openai.com/api-keys" target="_blank" style="color:#67e8f9;">platform.openai.com/api-keys</a>.
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">ثيمات التطبيق والألوان 🎨✨</span>
+            <span id="activeThemeBadge" class="mini-status">Cyber Cyan</span>
+          </div>
+          <div class="setting-desc">اختر من 12 ثيم فخم يغيّر ألوان الواجهة وتوهج النيون والبار السفلي فوراً.</div>
+          <div id="themesGrid" class="themes-grid"></div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">التحديثات والريفرش السريع ✨</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="toggle-btn on" id="btnVerifyUpdateSettings">⤓ التأكد من التحديثات</button>
+              <button class="toggle-btn" id="btnSettingsRefresh" aria-label="ريفرش">↻ ريفرش</button>
+            </div>
+          </div>
+          <div class="setting-desc" id="updateStatusText">يتأكد من وجود إصدار أحدث عبر ملف update.json أو يعمل ريفرش فوري.</div>
+          <input id="updateManifestUrl" type="text" style="margin-top:8px;" placeholder="رابط update.json" />
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">الرسومات الهندسية وتوهج النيون ✦🌈</span>
+            <button class="toggle-btn on" data-setting="neonEffects">مفعل</button>
+          </div>
+          <div class="setting-desc">يتحكم في الخطوط البيضاء الرفيعة المتحركة وتوهج النيون في الخلفية.</div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">أذونات التطبيق وصلاحيات النظام 🔐</span>
+            <button class="toggle-btn on" id="btnAskPerms">🔓 طلب الأذونات</button>
+          </div>
+          <div class="setting-desc" id="permsStatusText">يطلب صلاحيات التخزين/الوسائط والإنترنت والعمل على مساحة الملفات المحلية.</div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">المصحح الذكي الخفي 🛠️</span>
+            <button class="toggle-btn on" data-setting="stealthFixer">مفعل</button>
+          </div>
+          <div class="setting-desc">يراقب الأكواد والمخرجات في الخلفية ويصلح الأخطاء الشائعة تلقائياً.</div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">تفعيل وضع التثبيت للشاشة الرئيسية (PWA) 📱</span>
+            <button class="toggle-btn on" data-setting="pwaReady">مفعل</button>
+          </div>
+          <div class="setting-desc">يضيف ملفات manifest و service worker للمشاريع المولّدة لتكون قابلة للتثبيت.</div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-top">
+            <span class="setting-name">حذف حقوق التذييل تلقائياً 🧹</span>
+            <button class="toggle-btn" data-setting="stripFooter">معطل</button>
+          </div>
+          <div class="setting-desc">يزيل أي حقوق افتراضية عندما تترك حقل الحقوق فارغاً.</div>
+        </div>
+
+        <div class="setting-card dev-card">
+          <div class="setting-top">
+            <span class="setting-name">تواصل مع المطور 💬</span>
+            <a id="btnContactDev" class="dev-tg-btn" href="https://t.me/oda_mostafa" target="_blank" rel="noopener noreferrer">✈️ تواصل مع المطور</a>
+          </div>
+          <div class="setting-desc" style="margin-top:8px;">حساب تليجرام الرسمي للمطور: <b>@oda_mostafa</b></div>
+          <div class="dev-footnote">
+            ملحوظة: تواصل مع المطور فقط لو واجهتك مشكلة مهمة أو حاجة ضرورية في التطبيق عشان نتابعها بسرعة.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- البار السفلي بـ 3 خانات بنفس روح البابل الفخم -->
+  <div class="floating-bubble-wrap">
+    <nav class="floating-bubble-nav" aria-label="التنقل الرئيسي">
+      <button class="bubble-tab active" data-target="view-terminal">⚡ التيرمينال</button>
+      <button class="bubble-tab" data-target="view-ai">🤖 المساعد AI</button>
+      <button class="bubble-tab" data-target="view-settings">⚙️ الإعدادات</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
